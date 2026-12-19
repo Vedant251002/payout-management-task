@@ -26,10 +26,10 @@ interface AuditEntry {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  Draft: "bg-gray-100 text-gray-700",
-  Submitted: "bg-yellow-100 text-yellow-800",
-  Approved: "bg-green-100 text-green-800",
-  Rejected: "bg-red-100 text-red-800",
+  Draft: "bg-white/[0.06] text-slate-200",
+  Submitted: "bg-yellow-500/20 text-yellow-300",
+  Approved: "bg-green-500/20 text-green-300",
+  Rejected: "bg-red-500/20 text-red-300",
 };
 
 export default function PayoutDetailPage() {
@@ -96,11 +96,11 @@ export default function PayoutDetailPage() {
   };
 
   if (loading) {
-    return <div className="text-center py-10 text-gray-500">Loading payout details...</div>;
+    return <div className="text-center py-10 text-slate-400">Loading payout details...</div>;
   }
 
   if (!payout) {
-    return <div className="text-center py-10 text-red-600">{error || "Payout not found"}</div>;
+    return <div className="text-center py-10 text-red-400">{error || "Payout not found"}</div>;
   }
 
   const canSubmit = user?.role === "OPS" && payout.status === "Draft";
@@ -111,85 +111,85 @@ export default function PayoutDetailPage() {
     <div className="max-w-3xl">
       <button
         onClick={() => router.back()}
-        className="text-sm text-gray-500 hover:text-gray-700 mb-4 inline-block"
+        className="text-sm text-slate-400 hover:text-slate-200 mb-4 inline-block"
       >
         ← Back to Payouts
       </button>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+      <div className="bg-white/[0.04] rounded-lg shadow-sm border border-white/10 p-6 mb-6">
         <div className="flex justify-between items-start mb-4">
-          <h1 className="text-xl font-semibold text-gray-900">Payout Details</h1>
+          <h1 className="glow-text text-xl font-semibold">Payout Details</h1>
           <span className={`px-3 py-1 text-sm font-medium rounded-full ${STATUS_COLORS[payout.status]}`}>
             {payout.status}
           </span>
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4 text-sm">
+          <div className="bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 rounded mb-4 text-sm">
             {error}
           </div>
         )}
 
         <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div>
-            <dt className="text-gray-500">Vendor</dt>
-            <dd className="font-medium text-gray-900">{payout.vendor_id?.name || "Unknown"}</dd>
+            <dt className="text-slate-400">Vendor</dt>
+            <dd className="font-medium text-slate-50">{payout.vendor_id?.name || "Unknown"}</dd>
           </div>
           <div>
-            <dt className="text-gray-500">Amount</dt>
-            <dd className="font-medium text-gray-900">₹{payout.amount.toLocaleString("en-IN")}</dd>
+            <dt className="text-slate-400">Amount</dt>
+            <dd className="font-medium text-slate-50">₹{payout.amount.toLocaleString("en-IN")}</dd>
           </div>
           <div>
-            <dt className="text-gray-500">Mode</dt>
-            <dd className="text-gray-900">{payout.mode}</dd>
+            <dt className="text-slate-400">Mode</dt>
+            <dd className="text-slate-50">{payout.mode}</dd>
           </div>
           <div>
-            <dt className="text-gray-500">Created By</dt>
-            <dd className="text-gray-900">{payout.created_by?.name || "—"}</dd>
+            <dt className="text-slate-400">Created By</dt>
+            <dd className="text-slate-50">{payout.created_by?.name || "—"}</dd>
           </div>
           {payout.vendor_id?.upi_id && (
             <div>
-              <dt className="text-gray-500">UPI ID</dt>
-              <dd className="text-gray-900">{payout.vendor_id.upi_id}</dd>
+              <dt className="text-slate-400">UPI ID</dt>
+              <dd className="text-slate-50">{payout.vendor_id.upi_id}</dd>
             </div>
           )}
           {payout.vendor_id?.bank_account && (
             <div>
-              <dt className="text-gray-500">Bank Account</dt>
-              <dd className="text-gray-900">{payout.vendor_id.bank_account}</dd>
+              <dt className="text-slate-400">Bank Account</dt>
+              <dd className="text-slate-50">{payout.vendor_id.bank_account}</dd>
             </div>
           )}
           {payout.note && (
             <div className="md:col-span-2">
-              <dt className="text-gray-500">Note</dt>
-              <dd className="text-gray-900">{payout.note}</dd>
+              <dt className="text-slate-400">Note</dt>
+              <dd className="text-slate-50">{payout.note}</dd>
             </div>
           )}
           {payout.decision_reason && (
             <div className="md:col-span-2">
-              <dt className="text-gray-500">Rejection Reason</dt>
-              <dd className="text-red-700 font-medium">{payout.decision_reason}</dd>
+              <dt className="text-slate-400">Rejection Reason</dt>
+              <dd className="text-red-300 font-medium">{payout.decision_reason}</dd>
             </div>
           )}
           <div>
-            <dt className="text-gray-500">Created</dt>
-            <dd className="text-gray-900">{new Date(payout.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</dd>
+            <dt className="text-slate-400">Created</dt>
+            <dd className="text-slate-50">{new Date(payout.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</dd>
           </div>
           <div>
-            <dt className="text-gray-500">Last Updated</dt>
-            <dd className="text-gray-900">{new Date(payout.updated_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</dd>
+            <dt className="text-slate-400">Last Updated</dt>
+            <dd className="text-slate-50">{new Date(payout.updated_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</dd>
           </div>
         </dl>
 
         {/* Action Buttons */}
         {(canSubmit || canApprove || canReject) && (
-          <div className="mt-6 pt-4 border-t border-gray-200">
+          <div className="mt-6 pt-4 border-t border-white/10">
             <div className="flex gap-3 flex-wrap">
               {canSubmit && (
                 <button
                   onClick={() => handleAction("submit")}
                   disabled={actionLoading}
-                  className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                  className="bg-gradient-to-r from-blue-500 to-violet-500 text-white shadow-[0_0_20px_-6px] shadow-blue-500/70 px-4 py-2 rounded-md text-sm hover:brightness-110 disabled:opacity-50 transition-colors"
                 >
                   {actionLoading ? "Submitting..." : "Submit for Approval"}
                 </button>
@@ -214,14 +214,14 @@ export default function PayoutDetailPage() {
             </div>
 
             {showRejectForm && (
-              <div className="mt-4 p-4 bg-red-50 rounded-md border border-red-200">
-                <label className="block text-sm font-medium text-red-800 mb-2">
+              <div className="mt-4 p-4 bg-red-500/10 rounded-md border border-red-500/30">
+                <label className="block text-sm font-medium text-red-300 mb-2">
                   Rejection Reason <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
-                  className="w-full px-3 py-2 border border-red-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
+                  className="w-full px-3 py-2 border border-red-500/30 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"
                   rows={3}
                   placeholder="Provide a reason for rejection..."
                   required
@@ -236,7 +236,7 @@ export default function PayoutDetailPage() {
                   </button>
                   <button
                     onClick={() => { setShowRejectForm(false); setRejectReason(""); }}
-                    className="px-4 py-2 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                    className="px-4 py-2 border border-white/15 rounded-md text-sm text-slate-200 hover:bg-white/[0.03] transition-colors"
                   >
                     Cancel
                   </button>
@@ -248,23 +248,23 @@ export default function PayoutDetailPage() {
       </div>
 
       {/* Audit Trail */}
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Audit Trail</h2>
+      <div className="bg-white/[0.04] rounded-lg shadow-sm border border-white/10 p-6">
+        <h2 className="text-lg font-semibold text-slate-50 mb-4">Audit Trail</h2>
         {audits.length === 0 ? (
-          <p className="text-gray-500 text-sm">No audit history available.</p>
+          <p className="text-slate-400 text-sm">No audit history available.</p>
         ) : (
           <div className="space-y-3">
             {audits.map((audit) => (
               <div key={audit._id} className="flex items-start gap-3 text-sm">
                 <div className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 flex-shrink-0" />
                 <div>
-                  <p className="text-gray-900">
+                  <p className="text-slate-50">
                     <span className="font-medium">{audit.performed_by?.name || "Unknown"}</span>
-                    <span className="text-gray-500"> ({audit.performed_by?.role})</span>
+                    <span className="text-slate-400"> ({audit.performed_by?.role})</span>
                     {" — "}
                     <span className="font-medium">{audit.action}</span>
                   </p>
-                  <p className="text-gray-500 text-xs">
+                  <p className="text-slate-400 text-xs">
                     {new Date(audit.performed_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                   </p>
                 </div>
