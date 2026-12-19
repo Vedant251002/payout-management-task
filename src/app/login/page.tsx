@@ -37,7 +37,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="bg-white rounded-lg shadow-md p-8">
           <h1 className="text-2xl font-bold text-center mb-2">Payout Management</h1>
-          <p className="text-gray-500 text-center text-sm mb-6">Sign in to your account</p>
+          <p className="text-gray-500 text-center text-sm mb-6">Vendor payments, approved the right way</p>
 
           {error && (
             <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4 text-sm">

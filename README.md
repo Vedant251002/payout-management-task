@@ -1,6 +1,49 @@
-# Payout Management MVP
+# Payout Management
 
-A full-stack payout management system with role-based access control, vendor management, payout workflows, and audit trails.
+**Pay suppliers safely, with a second pair of eyes on every payment.**
+
+![Payout dashboard](docs/screenshots/02-payouts-ops.png)
+
+## In plain English
+
+Many businesses pay vendors from a spreadsheet and a bank login that one person controls. Mistakes and duplicate payments slip through, and nobody can say later who approved what.
+
+This app gives a business a simple approval process for vendor payments:
+
+1. **The operations team prepares a payment.** They pick the vendor, enter the amount, choose UPI, IMPS or NEFT, and add a note.
+2. **They send it for approval.** Nothing is paid until someone in finance has looked at it.
+3. **Finance approves or rejects it.** A rejection needs a reason, so the team knows what to fix.
+4. **Every step is recorded.** Each payment keeps a history of who created, sent, approved or rejected it, and when.
+
+The dashboard shows at a glance how much money is waiting for approval, approved, in draft or rejected.
+
+**Who it is for:** small and mid-sized companies, agencies and finance teams that pay many vendors and want clear control and a record of every decision.
+
+## See it in action
+
+The operations user creates and submits a payment, then the finance user approves it:
+
+![Create, submit and approve a payment](docs/screenshots/demo.gif)
+
+| Finance reviews a payment | A rejected payment keeps its reason and history |
+|---|---|
+| ![Approval screen](docs/screenshots/03-approval-finance.png) | ![Rejected payment with history](docs/screenshots/05-rejected-audit.png) |
+
+| Vendor list | Sign in |
+|---|---|
+| ![Vendors](docs/screenshots/04-vendors.png) | ![Sign in](docs/screenshots/01-login.png) |
+
+## What it does
+
+- Two roles with different permissions: operations prepares payments, finance approves them. The server enforces this, not just the screen.
+- Vendor list with UPI ID or bank account details.
+- Payments move through clear stages: Draft, Submitted, Approved or Rejected. Stages cannot be skipped.
+- Filters by stage and vendor, and totals for each stage.
+- A complete history on every payment.
+
+---
+
+## For developers
 
 ## Tech Stack
 
@@ -15,13 +58,13 @@ A full-stack payout management system with role-based access control, vendor man
 ### Prerequisites
 
 - Node.js 18+
-- MongoDB Atlas account (free tier works)
+- MongoDB: either run it locally with Docker (`docker compose up -d`) or use a free MongoDB Atlas cluster
 
 ### 1. Clone & Install
 
 ```bash
 git clone <repo-url>
-cd payout-management
+cd payout-management-task
 npm install
 ```
 
@@ -31,12 +74,7 @@ npm install
 cp .env.example .env.local
 ```
 
-Edit `.env.local` and set your MongoDB Atlas connection string:
-
-```
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/payout-management?retryWrites=true&w=majority
-JWT_SECRET=your-secret-key-here
-```
+The example file points at the local Docker database. To use MongoDB Atlas instead, replace `MONGODB_URI` with your Atlas connection string, and set `JWT_SECRET` to a long random value.
 
 ### 3. Seed the Database
 
@@ -45,8 +83,9 @@ npm run seed
 ```
 
 This creates:
-- 2 users (OPS + FINANCE)
-- 3 sample vendors
+- 2 users (an operations user and a finance approver)
+- 6 sample vendors
+- 12 sample payouts in every stage (draft, waiting, approved, rejected), each with its history
 
 ### 4. Run the App
 
@@ -107,4 +146,3 @@ vercel
 Set environment variables in Vercel dashboard:
 - `MONGODB_URI`
 - `JWT_SECRET`
-# payout-management-task

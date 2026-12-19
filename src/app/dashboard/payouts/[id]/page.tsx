@@ -137,7 +137,7 @@ export default function PayoutDetailPage() {
           </div>
           <div>
             <dt className="text-gray-500">Amount</dt>
-            <dd className="font-medium text-gray-900">₹{payout.amount.toLocaleString()}</dd>
+            <dd className="font-medium text-gray-900">₹{payout.amount.toLocaleString("en-IN")}</dd>
           </div>
           <div>
             <dt className="text-gray-500">Mode</dt>
@@ -173,11 +173,11 @@ export default function PayoutDetailPage() {
           )}
           <div>
             <dt className="text-gray-500">Created</dt>
-            <dd className="text-gray-900">{new Date(payout.created_at).toLocaleString()}</dd>
+            <dd className="text-gray-900">{new Date(payout.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</dd>
           </div>
           <div>
             <dt className="text-gray-500">Last Updated</dt>
-            <dd className="text-gray-900">{new Date(payout.updated_at).toLocaleString()}</dd>
+            <dd className="text-gray-900">{new Date(payout.updated_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</dd>
           </div>
         </dl>
 
@@ -265,7 +265,7 @@ export default function PayoutDetailPage() {
                     <span className="font-medium">{audit.action}</span>
                   </p>
                   <p className="text-gray-500 text-xs">
-                    {new Date(audit.performed_at).toLocaleString()}
+                    {new Date(audit.performed_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                   </p>
                 </div>
               </div>

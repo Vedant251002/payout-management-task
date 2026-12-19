@@ -27,6 +27,24 @@ const STATUS_COLORS: Record<string, string> = {
   Rejected: "bg-red-100 text-red-800",
 };
 
+const formatINR = (n: number) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+
+function SummaryCard({ label, count, total, tone }: { label: string; count: number; total: number; tone: string }) {
+  return (
+    <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-4">
+      <div className="flex items-center gap-2">
+        <span className={`h-2 w-2 rounded-full ${tone}`} />
+        <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">{label}</p>
+      </div>
+      <p className="mt-2 text-2xl font-semibold text-gray-900">{formatINR(total)}</p>
+      <p className="text-sm text-gray-500">
+        {count} {count === 1 ? "payout" : "payouts"}
+      </p>
+    </div>
+  );
+}
+
 export default function PayoutsPage() {
   const { user } = useAuth();
   const [payouts, setPayouts] = useState<Payout[]>([]);
@@ -35,6 +53,7 @@ export default function PayoutsPage() {
   const [error, setError] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [vendorFilter, setVendorFilter] = useState("");
+  const [allPayouts, setAllPayouts] = useState<Payout[]>([]);
 
   const fetchPayouts = useCallback(async () => {
     setLoading(true);
@@ -63,6 +82,24 @@ export default function PayoutsPage() {
     }
   }, []);
 
+  const fetchSummary = useCallback(async () => {
+    try {
+      const data = await apiRequest("/api/payouts");
+      if (data.success) setAllPayouts(data.data);
+    } catch {
+      // summary is optional
+    }
+  }, []);
+
+  const summary = (status: string) => {
+    const rows = allPayouts.filter((p) => p.status === status);
+    return { count: rows.length, total: rows.reduce((sum, p) => sum + p.amount, 0) };
+  };
+
+  useEffect(() => {
+    fetchSummary();
+  }, [fetchSummary]);
+
   useEffect(() => {
     fetchVendors();
     fetchPayouts();
@@ -80,6 +117,14 @@ export default function PayoutsPage() {
             Create Payout
           </Link>
         )}
+      </div>
+
+      {/* Summary */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <SummaryCard label="Waiting for approval" tone="bg-yellow-400" {...summary("Submitted")} />
+        <SummaryCard label="Approved" tone="bg-green-500" {...summary("Approved")} />
+        <SummaryCard label="Drafts" tone="bg-gray-400" {...summary("Draft")} />
+        <SummaryCard label="Rejected" tone="bg-red-500" {...summary("Rejected")} />
       </div>
 
       {/* Filters */}
@@ -148,7 +193,7 @@ export default function PayoutsPage() {
                       </Link>
                     </td>
                     <td className="px-6 py-4 text-sm font-medium text-gray-900">
-                      ₹{payout.amount.toLocaleString()}
+                      {formatINR(payout.amount)}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-600">{payout.mode}</td>
                     <td className="px-6 py-4">
@@ -158,7 +203,7 @@ export default function PayoutsPage() {
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-600">{payout.created_by?.name || "—"}</td>
                     <td className="px-6 py-4 text-sm text-gray-500">
-                      {new Date(payout.created_at).toLocaleDateString()}
+                      {new Date(payout.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                     </td>
                   </tr>
                 ))
