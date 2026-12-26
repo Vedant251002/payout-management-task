@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Payout } from "@/lib/models/payout";
 import { PayoutAudit } from "@/lib/models/payout-audit";
@@ -27,6 +28,8 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
     if (!reason || !reason.trim()) {
       return validationError({ reason: "Rejection reason is mandatory" });
     }
+
+    if (!isValidObjectId(params.id)) return notFoundResponse("Payout not found");
 
     await connectDB();
 

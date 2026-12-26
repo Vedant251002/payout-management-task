@@ -21,11 +21,29 @@ interface Vendor {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  Draft: "bg-gray-100 text-gray-700",
-  Submitted: "bg-yellow-100 text-yellow-800",
-  Approved: "bg-green-100 text-green-800",
-  Rejected: "bg-red-100 text-red-800",
+  Draft: "bg-white/[0.06] text-slate-200",
+  Submitted: "bg-yellow-500/20 text-yellow-300",
+  Approved: "bg-green-500/20 text-green-300",
+  Rejected: "bg-red-500/20 text-red-300",
 };
+
+const formatINR = (n: number) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+
+function SummaryCard({ label, count, total, tone }: { label: string; count: number; total: number; tone: string }) {
+  return (
+    <div className="bg-white/[0.04] rounded-lg border border-white/10 shadow-sm p-4">
+      <div className="flex items-center gap-2">
+        <span className={`h-2 w-2 rounded-full ${tone}`} />
+        <p className="text-xs font-medium text-slate-400 uppercase tracking-wide">{label}</p>
+      </div>
+      <p className="mt-2 text-2xl font-semibold text-slate-50">{formatINR(total)}</p>
+      <p className="text-sm text-slate-400">
+        {count} {count === 1 ? "payout" : "payouts"}
+      </p>
+    </div>
+  );
+}
 
 export default function PayoutsPage() {
   const { user } = useAuth();
@@ -35,6 +53,7 @@ export default function PayoutsPage() {
   const [error, setError] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [vendorFilter, setVendorFilter] = useState("");
+  const [allPayouts, setAllPayouts] = useState<Payout[]>([]);
 
   const fetchPayouts = useCallback(async () => {
     setLoading(true);
@@ -63,6 +82,24 @@ export default function PayoutsPage() {
     }
   }, []);
 
+  const fetchSummary = useCallback(async () => {
+    try {
+      const data = await apiRequest("/api/payouts");
+      if (data.success) setAllPayouts(data.data);
+    } catch {
+      // summary is optional
+    }
+  }, []);
+
+  const summary = (status: string) => {
+    const rows = allPayouts.filter((p) => p.status === status);
+    return { count: rows.length, total: rows.reduce((sum, p) => sum + p.amount, 0) };
+  };
+
+  useEffect(() => {
+    fetchSummary();
+  }, [fetchSummary]);
+
   useEffect(() => {
     fetchVendors();
     fetchPayouts();
@@ -71,15 +108,23 @@ export default function PayoutsPage() {
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-xl font-semibold text-gray-900">Payouts</h1>
+        <h1 className="glow-text text-xl font-semibold">Payouts</h1>
         {user?.role === "OPS" && (
           <Link
             href="/dashboard/payouts/new"
-            className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition-colors"
+            className="bg-gradient-to-r from-blue-500 to-violet-500 text-white shadow-[0_0_20px_-6px] shadow-blue-500/70 px-4 py-2 rounded-md text-sm hover:brightness-110 transition-colors"
           >
             Create Payout
           </Link>
         )}
+      </div>
+
+      {/* Summary */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <SummaryCard label="Waiting for approval" tone="bg-yellow-400" {...summary("Submitted")} />
+        <SummaryCard label="Approved" tone="bg-green-500" {...summary("Approved")} />
+        <SummaryCard label="Drafts" tone="bg-slate-500" {...summary("Draft")} />
+        <SummaryCard label="Rejected" tone="bg-red-500" {...summary("Rejected")} />
       </div>
 
       {/* Filters */}
@@ -87,7 +132,7 @@ export default function PayoutsPage() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-3 py-2 border border-white/15 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="">All Statuses</option>
           <option value="Draft">Draft</option>
@@ -99,7 +144,7 @@ export default function PayoutsPage() {
         <select
           value={vendorFilter}
           onChange={(e) => setVendorFilter(e.target.value)}
-          className="px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="px-3 py-2 border border-white/15 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="">All Vendors</option>
           {vendors.map((v) => (
@@ -111,54 +156,54 @@ export default function PayoutsPage() {
       </div>
 
       {loading ? (
-        <div className="text-center py-10 text-gray-500">Loading payouts...</div>
+        <div className="text-center py-10 text-slate-400">Loading payouts...</div>
       ) : error ? (
-        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded text-sm">
+        <div className="bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 rounded text-sm">
           {error}
         </div>
       ) : (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+        <div className="bg-white/[0.04] rounded-lg shadow-sm border border-white/10 overflow-hidden">
+          <table className="min-w-full divide-y divide-white/10">
+            <thead className="bg-white/[0.03]">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Vendor</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Amount</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Mode</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Created By</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase">Vendor</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase">Amount</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase">Mode</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase">Status</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase">Created By</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-slate-400 uppercase">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-white/10">
               {payouts.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-gray-500">
+                  <td colSpan={6} className="px-6 py-8 text-center text-slate-400">
                     No payouts found.
                   </td>
                 </tr>
               ) : (
                 payouts.map((payout) => (
-                  <tr key={payout._id} className="hover:bg-gray-50">
+                  <tr key={payout._id} className="hover:bg-white/[0.03]">
                     <td className="px-6 py-4 text-sm">
                       <Link
                         href={`/dashboard/payouts/${payout._id}`}
-                        className="text-blue-600 hover:text-blue-800 font-medium"
+                        className="text-blue-400 hover:text-blue-300 font-medium"
                       >
                         {payout.vendor_id?.name || "Unknown"}
                       </Link>
                     </td>
-                    <td className="px-6 py-4 text-sm font-medium text-gray-900">
-                      ₹{payout.amount.toLocaleString()}
+                    <td className="px-6 py-4 text-sm font-medium text-slate-50">
+                      {formatINR(payout.amount)}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{payout.mode}</td>
+                    <td className="px-6 py-4 text-sm text-slate-300">{payout.mode}</td>
                     <td className="px-6 py-4">
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${STATUS_COLORS[payout.status]}`}>
                         {payout.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600">{payout.created_by?.name || "—"}</td>
-                    <td className="px-6 py-4 text-sm text-gray-500">
-                      {new Date(payout.created_at).toLocaleDateString()}
+                    <td className="px-6 py-4 text-sm text-slate-300">{payout.created_by?.name || "—"}</td>
+                    <td className="px-6 py-4 text-sm text-slate-400">
+                      {new Date(payout.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                     </td>
                   </tr>
                 ))

@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Payout } from "@/lib/models/payout";
 import { PayoutAudit } from "@/lib/models/payout-audit";
@@ -11,6 +12,8 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   try {
     const user = authenticate(req);
     if (!user) return unauthorizedResponse();
+
+    if (!isValidObjectId(params.id)) return notFoundResponse("Payout not found");
 
     await connectDB();
 

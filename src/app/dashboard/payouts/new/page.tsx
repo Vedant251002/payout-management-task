@@ -67,24 +67,24 @@ export default function NewPayoutPage() {
 
   return (
     <div className="max-w-lg">
-      <h1 className="text-xl font-semibold text-gray-900 mb-6">Create Payout</h1>
+      <h1 className="glow-text text-xl font-semibold mb-6">Create Payout</h1>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+      <div className="bg-white/[0.04] rounded-lg shadow-sm border border-white/10 p-6">
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4 text-sm">
+          <div className="bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 rounded mb-4 text-sm">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-slate-200 mb-1">
               Vendor <span className="text-red-500">*</span>
             </label>
             <select
               value={formData.vendor_id}
               onChange={(e) => setFormData({ ...formData, vendor_id: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-white/15 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               required
             >
               <option value="">Select a vendor</option>
@@ -97,7 +97,7 @@ export default function NewPayoutPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-slate-200 mb-1">
               Amount (₹) <span className="text-red-500">*</span>
             </label>
             <input
@@ -106,20 +106,20 @@ export default function NewPayoutPage() {
               min="0.01"
               value={formData.amount}
               onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-white/15 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="0.00"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-slate-200 mb-1">
               Mode <span className="text-red-500">*</span>
             </label>
             <select
               value={formData.mode}
               onChange={(e) => setFormData({ ...formData, mode: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-white/15 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="UPI">UPI</option>
               <option value="IMPS">IMPS</option>
@@ -128,11 +128,11 @@ export default function NewPayoutPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Note</label>
+            <label className="block text-sm font-medium text-slate-200 mb-1">Note</label>
             <textarea
               value={formData.note}
               onChange={(e) => setFormData({ ...formData, note: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-white/15 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               rows={3}
               placeholder="Optional note..."
             />
@@ -142,14 +142,14 @@ export default function NewPayoutPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="bg-blue-600 text-white px-6 py-2 rounded-md text-sm hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className="bg-gradient-to-r from-blue-500 to-violet-500 text-white shadow-[0_0_20px_-6px] shadow-blue-500/70 px-6 py-2 rounded-md text-sm hover:brightness-110 disabled:opacity-50 transition-colors"
             >
               {submitting ? "Creating..." : "Create Payout"}
             </button>
             <button
               type="button"
               onClick={() => router.push("/dashboard/payouts")}
-              className="px-6 py-2 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+              className="px-6 py-2 border border-white/15 rounded-md text-sm text-slate-200 hover:bg-white/[0.03] transition-colors"
             >
               Cancel
             </button>

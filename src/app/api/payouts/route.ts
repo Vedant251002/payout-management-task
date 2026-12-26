@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { isValidObjectId } from "mongoose";
 import { connectDB } from "@/lib/db";
 import { Payout } from "@/lib/models/payout";
 import { PayoutAudit } from "@/lib/models/payout-audit";
@@ -26,7 +27,10 @@ export async function GET(req: NextRequest) {
 
     const filter: Record<string, unknown> = {};
     if (status) filter.status = status;
-    if (vendor_id) filter.vendor_id = vendor_id;
+    if (vendor_id) {
+      if (!isValidObjectId(vendor_id)) return successResponse([]);
+      filter.vendor_id = vendor_id;
+    }
 
     const payouts = await Payout.find(filter)
       .populate("vendor_id", "name")
@@ -55,6 +59,7 @@ export async function POST(req: NextRequest) {
     // Validation
     const errors: Record<string, string> = {};
     if (!vendor_id) errors.vendor_id = "Vendor is required";
+    else if (!isValidObjectId(vendor_id)) errors.vendor_id = "Vendor is invalid";
     if (!amount || amount <= 0) errors.amount = "Amount must be greater than 0";
     if (!mode || !["UPI", "IMPS", "NEFT"].includes(mode))
       errors.mode = "Mode must be UPI, IMPS, or NEFT";

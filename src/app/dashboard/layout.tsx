@@ -20,7 +20,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   if (isLoading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-gray-500">Loading...</div>
+        <div className="animate-pulse text-slate-400">Loading...</div>
       </div>
     );
   }
@@ -31,12 +31,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white border-b border-gray-200">
+    <div className="min-h-screen">
+      <nav className="bg-white/[0.04] border-b border-white/10 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-14">
             <div className="flex items-center space-x-8">
-              <span className="font-bold text-lg text-gray-900">PayoutMgmt</span>
+              <span className="glow-text text-lg font-bold tracking-tight">PayoutMgmt</span>
               <div className="flex space-x-1">
                 {navItems.map((item) => (
                   <Link
@@ -44,8 +44,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                     href={item.href}
                     className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                       pathname.startsWith(item.href)
-                        ? "bg-blue-50 text-blue-700"
-                        : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                        ? "bg-blue-500/10 text-blue-300"
+                        : "text-slate-300 hover:text-slate-50 hover:bg-white/[0.06]"
                     }`}
                   >
                     {item.label}
@@ -55,14 +55,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
             <div className="flex items-center space-x-4">
               <div className="text-sm">
-                <span className="text-gray-600">{user.name}</span>
-                <span className="ml-2 px-2 py-0.5 bg-gray-100 text-gray-700 text-xs font-medium rounded">
+                <span className="text-slate-300">{user.name}</span>
+                <span className="ml-2 px-2 py-0.5 bg-white/[0.06] text-slate-200 text-xs font-medium rounded">
                   {user.role}
                 </span>
               </div>
               <button
                 onClick={logout}
-                className="text-sm text-gray-500 hover:text-gray-700 transition-colors"
+                className="text-sm text-slate-400 hover:text-slate-200 transition-colors"
               >
                 Logout
               </button>
